@@ -3,14 +3,17 @@ WORKDIR /app
 COPY pom.xml .
 RUN mvn -B -ntp dependency:resolve dependency:resolve-plugins
 COPY src src
-RUN mvn -B -ntp -DskipTests package
+RUN mvn -B -ntp -DskipTests package \
+    && java -Djarmode=tools -jar target/falagasto-api-*.jar extract --destination out \
+    && mv out/falagasto-api-*.jar out/app.jar
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 RUN useradd --system app
-COPY --from=build /app/target/falagasto-api-*.jar app.jar
+COPY --from=build /app/out .
+# Start once while building and keep the loaded classes: free servers have little CPU and sleep often.
+RUN java -XX:ArchiveClassesAtExit=app.jsa -XX:+UseSerialGC -Dspring.context.exit=onRefresh -jar app.jar
 USER app
-# Sized for a 512 MB free instance.
-ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=60 -XX:+UseSerialGC"
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "app.jar"]
+# Sized for a 512 MB instance.
+ENTRYPOINT ["java", "-XX:SharedArchiveFile=app.jsa", "-XX:+UseSerialGC", "-XX:TieredStopAtLevel=1", "-XX:MaxRAMPercentage=50", "-jar", "app.jar"]
