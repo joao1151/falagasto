@@ -1,0 +1,43 @@
+server:
+  port: ${PORT:8080}
+  # Read the visitor's IP from the platform's proxy: the rate limit depends on it.
+  forward-headers-strategy: ${FORWARD_HEADERS:none}
+
+app:
+  zone: ${APP_ZONE:America/Sao_Paulo}
+  allowed-origins: ${FRONTEND_ORIGINS:http://localhost:5173}
+  drafts-per-minute: ${DRAFTS_PER_MINUTE:10}
+
+spring:
+  application:
+    name: falagasto-api
+  datasource:
+    # Without DB_URL the app runs on an in-memory database, so trying it needs no setup.
+    url: ${DB_URL:jdbc:h2:mem:falagasto;MODE=PostgreSQL;DB_CLOSE_DELAY=-1}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
+  ai:
+    model:
+      # "none" starts the app on rules only; "google-genai" turns the model on.
+      chat: ${AI_PROVIDER:none}
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY:}
+        chat:
+          model: ${GEMINI_CHAT_MODEL:gemini-3.5-flash-lite}
+          temperature: 0
+          response-mime-type: application/json
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
