@@ -1,0 +1,80 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+/* The whole look lives here: change these tokens to restyle the app. */
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+
+  --color-ink: #0f0e17;
+  --color-surface: #1a1724;
+  --color-raised: #252132;
+  --color-line: #37314a;
+  --color-text: #f4f2fa;
+  --color-muted: #b1abc2;
+  --color-violet: #a78bfa;
+  --color-fuchsia: #e879f9;
+  --color-mint: #34d399;
+  --color-amber: #fbbf24;
+  --color-rose: #fb7185;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-text);
+    color-scheme: dark;
+  }
+  h1,
+  h2 {
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 2px;
+  }
+}
+
+@utility glow {
+  background-image:
+    radial-gradient(36rem 26rem at 12% -6rem, rgb(167 139 250 / 0.3), transparent 70%),
+    radial-gradient(36rem 26rem at 90% -8rem, rgb(232 121 249 / 0.22), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+@utility btn-primary {
+  border-radius: 0.75rem;
+  background-image: linear-gradient(135deg, var(--color-violet), var(--color-fuchsia));
+  color: var(--color-ink);
+  font-weight: 700;
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+}
+
+@utility btn-quiet {
+  border-radius: 0.75rem;
+  color: var(--color-violet);
+  font-weight: 700;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+}
+
+@utility field {
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-raised);
+  padding-inline: 0.75rem;
+  /* Below 16px, iPhones zoom the page when the field is tapped. */
+  font-size: 1rem;
+}
