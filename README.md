@@ -39,7 +39,7 @@ flowchart LR
 - **Saving twice creates one expense.** The client chooses the id, so a double tap or a retry after a lost response returns the expense that already exists.
 - **Money is `BigDecimal` and `NUMERIC`**, never floating point, on the server.
 - **"Ontem" depends on where you are.** Dates are resolved in a configured time zone, not the server's.
-- **Audio is never stored**, and provider errors are logged but never shown.
+- **Recordings are not kept** after the request, and provider errors are logged but never shown.
 
 ### Known limits
 
