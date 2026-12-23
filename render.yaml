@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: falagasto-api
+    runtime: docker
+    plan: free
+    rootDir: api
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: AI_PROVIDER
+        value: google-genai
+      - key: FORWARD_HEADERS
+        value: native
+      - key: GEMINI_API_KEY # paste it in the Render dashboard
+        sync: false
+      - key: DB_URL # jdbc:postgresql://HOST/DATABASE?sslmode=require
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: FRONTEND_ORIGINS # your Vercel URL
+        sync: false
