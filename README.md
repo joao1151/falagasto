@@ -91,9 +91,9 @@ Expense endpoints need an `X-Wallet-Id` header with a UUID. Errors follow [RFC 9
 
 | Part | Service | Settings |
 |---|---|---|
-| Frontend | Vercel | Root directory `web`, env `VITE_API_URL` |
-| API | Render | `render.yaml` blueprint |
-| Database | Neon | `DB_URL` as `jdbc:postgresql://HOST/DATABASE?sslmode=require` |
+| Frontend | Vercel | Root directory `web`; the API address is in `web/.env.production` |
+| API | Render | `render.yaml` blueprint; asks for `DATABASE_URL` and `GEMINI_API_KEY` |
+| Database | Neon | Paste its connection string, unchanged, as `DATABASE_URL` |
 
 ## Next
 
