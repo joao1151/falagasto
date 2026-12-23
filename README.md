@@ -4,6 +4,9 @@
 
 *"Ontem gastei quarenta e dois e cinquenta no mercado e vinte no uber"* becomes two expenses, with amount, date and category, waiting for your confirmation.
 
+> **Live demo:** [falagasto-sable.vercel.app](https://falagasto-sable.vercel.app) · API docs: [Swagger](https://falagasto-api.onrender.com/swagger-ui.html)
+> The free API instance sleeps when idle, so the first request can take a while.
+
 **Stack:** Java 21 · Spring Boot 4 · Spring AI (Google Gemini) · PostgreSQL · Vue 3 + TypeScript + Tailwind CSS · Docker · GitHub Actions
 
 ![FalaGasto reviewing a sentence: the prices are highlighted and an amount that was never said is flagged](docs/review.png)
